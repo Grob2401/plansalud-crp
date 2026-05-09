@@ -1,0 +1,12 @@
+{
+  "name": "plansalud-crp",
+  "version": "1.0.0",
+  "description": "Página web PlanSalud Clínica Ricardo Palma con bot de WhatsApp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanSalud – Clínica Ricardo Palma</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal:#00B5A3;--teal-dark:#008C7E;--teal-light:#E0F7F5;
+  --navy:#0A2540;--slate:#4A5568;--light:#F7FAFA;
+  --white:#fff;--accent:#E8365D;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);background:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,181,163,0.15);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:20px;height:20px;fill:white}
+.logo-text{font-size:18px;font-weight:700;color:var(--navy)}
+.logo-text span{color:var(--teal)}
+nav a.cta-nav{background:var(--teal);color:white;padding:9px 22px;border-radius:50px;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
+nav a.cta-nav:hover{background:var(--teal-dark)}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#E0F7F5 0%,#F0FBF9 40%,#EBF4FF 100%);display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-10%;top:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,181,163,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-content{max-width:580px;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:white;border:1.5px solid var(--teal);border-radius:50px;padding:6px 16px;font-size:13px;font-weight:600;color:var(--teal);margin-bottom:28px}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+h1{font-family:'Fraunces',serif;font-size:clamp(38px,5vw,62px);font-weight:600;line-height:1.1;color:var(--navy);margin-bottom:20px}
+h1 em{font-style:italic;color:var(--teal)}
+.hero p{font-size:18px;color:var(--slate);line-height:1.7;margin-bottom:36px;font-weight:400}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--teal);color:white;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;transition:all .25s;box-shadow:0 4px 20px rgba(0,181,163,0.35)}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,181,163,0.4)}
+.btn-outline{border:2px solid var(--teal);color:var(--teal);padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;transition:all .25s}
+.btn-outline:hover{background:var(--teal);color:white;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:800;color:var(--teal);display:block}
+.stat-lbl{font-size:12px;color:var(--slate);font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.hero-visual{flex:1;display:flex;justify-content:center;align-items:center;margin-left:60px;min-width:300px}
+.hero-card{background:white;border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(0,181,163,0.15);max-width:360px;width:100%}
+.hcard-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--teal-light)}
+.hcard-icon{width:48px;height:48px;background:var(--teal-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.hcard-title{font-weight:700;font-size:16px;color:var(--navy)}
+.hcard-sub{font-size:12px;color:var(--teal);font-weight:600}
+.coverage-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,181,163,0.1)}
+.coverage-row:last-child{border:none}
+.cov-label{font-size:13px;color:var(--slate);font-weight:500}
+.cov-val{font-weight:800;font-size:14px;color:var(--teal)}
+.cov-badge{background:var(--teal-light);color:var(--teal-dark);font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px}
+
+/* SECTION COMÚN */
+section{padding:80px 5%}
+.section-tag{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+h2{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,46px);font-weight:600;color:var(--navy);line-height:1.15;margin-bottom:16px}
+h2 span{color:var(--teal)}
+.section-sub{font-size:17px;color:var(--slate);max-width:600px;line-height:1.7}
+.centered{text-align:center;margin:0 auto}
+.centered .section-sub{margin:0 auto}
+
+/* BENEFICIOS GRID */
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
+.benefit-card{background:white;border-radius:20px;padding:28px;border:1.5px solid rgba(0,181,163,0.15);transition:all .3s;position:relative;overflow:hidden}
+.benefit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.benefit-card:hover{border-color:var(--teal);box-shadow:0 12px 40px rgba(0,181,163,0.15);transform:translateY(-4px)}
+.benefit-card:hover::before{transform:scaleX(1)}
+.benefit-icon{width:56px;height:56px;background:var(--teal-light);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+.benefit-card h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.benefit-card p{font-size:14px;color:var(--slate);line-height:1.65}
+.benefit-card ul{list-style:none;margin-top:10px}
+.benefit-card ul li{font-size:13px;color:var(--slate);padding:4px 0;padding-left:16px;position:relative;line-height:1.5}
+.benefit-card ul li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:700;font-size:11px;top:5px}
+.highlight-badge{position:absolute;top:18px;right:18px;background:var(--accent);color:white;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px}
+
+/* PRECIOS */
+.pricing-section{background:var(--navy);color:white;border-radius:32px;margin:0 5%;padding:64px}
+.pricing-section h2{color:white}
+.pricing-section h2 span{color:var(--teal)}
+.pricing-section .section-sub{color:rgba(255,255,255,0.7)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:40px}
+.price-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:20px 16px;text-align:center;transition:all .25s;cursor:pointer}
+.price-card:hover{background:rgba(0,181,163,0.2);border-color:var(--teal);transform:translateY(-3px)}
+.price-age{font-size:12px;color:rgba(255,255,255,0.6);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.price-amount{font-size:26px;font-weight:800;color:white}
+.price-amount sup{font-size:14px;font-weight:600;color:var(--teal)}
+.price-month{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px}
+.price-note{text-align:center;margin-top:28px;font-size:14px;color:rgba(255,255,255,0.6)}
+.price-note strong{color:var(--teal)}
+
+/* EMERGENCIA highlight */
+.emergency-section{background:var(--teal-light);border-radius:24px;margin:0 5%;padding:52px;display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+.emrg-icon{font-size:64px;flex-shrink:0}
+.emrg-content h2{font-family:'Fraunces',serif;font-size:36px;font-weight:600;color:var(--navy);margin-bottom:12px}
+.emrg-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.emrg-tag{background:white;border:1.5px solid var(--teal);color:var(--teal-dark);font-size:13px;font-weight:700;padding:7px 16px;border-radius:50px}
+.emrg-tag.red{border-color:var(--accent);color:var(--accent);background:white}
+
+/* FAQ */
+.faq-list{max-width:780px;margin:40px auto 0}
+.faq-item{border-bottom:1px solid rgba(0,181,163,0.15);padding:20px 0}
+.faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px}
+.faq-q h4{font-size:15px;font-weight:600;color:var(--navy);line-height:1.4}
+.faq-arrow{width:28px;height:28px;min-width:28px;background:var(--teal-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:16px;transition:transform .3s;font-weight:700}
+.faq-item.open .faq-arrow{transform:rotate(45deg);background:var(--teal);color:white}
+.faq-a{font-size:14px;color:var(--slate);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding-top:14px}
+
+/* PAGO */
+.pago-section{background:var(--light);border-radius:24px;margin:0 5% 0;padding:52px}
+.pago-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:32px}
+.pago-card{background:white;border-radius:16px;padding:24px;border:1px solid rgba(0,181,163,0.2);text-align:center}
+.pago-card .pago-icon{font-size:32px;margin-bottom:12px}
+.pago-card h4{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.pago-card p{font-size:13px;color:var(--slate);line-height:1.5}
+
+/* CTA FINAL */
+.cta-section{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);padding:80px 5%;text-align:center;border-radius:32px;margin:0 5% 80px}
+.cta-section h2{color:white;font-family:'Fraunces',serif;font-size:42px;margin-bottom:16px}
+.cta-section p{color:rgba(255,255,255,0.85);font-size:17px;margin-bottom:36px}
+.btn-white{background:white;color:var(--teal-dark);padding:16px 40px;border-radius:50px;font-size:16px;font-weight:700;text-decoration:none;transition:all .25s;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,0.25)}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,0.6);text-align:center;padding:28px 5%;font-size:13px}
+footer strong{color:white}
+
+/* WHATSAPP BUTTON */
+#wa-btn{position:fixed;bottom:28px;right:28px;z-index:1000;background:#25D366;color:white;border-radius:50%;width:62px;height:62px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.5);cursor:pointer;transition:all .3s;border:none;outline:none}
+#wa-btn:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,0.6)}
+#wa-btn svg{width:32px;height:32px;fill:white}
+.wa-tooltip{position:absolute;right:72px;background:var(--navy);color:white;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
+#wa-btn:hover .wa-tooltip{opacity:1}
+
+/* CHAT MODAL */
+#chat-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:2000;align-items:flex-end;justify-content:flex-end;padding:100px 28px 28px}
+#chat-overlay.open{display:flex}
+#chat-box{background:white;border-radius:20px;width:370px;max-width:95vw;max-height:560px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.chat-header{background:linear-gradient(135deg,#25D366,#128C7E);padding:18px 20px;display:flex;align-items:center;gap:12px;color:white}
+.chat-avatar{width:42px;height:42px;background:rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.chat-header-info h4{font-size:15px;font-weight:700;margin-bottom:2px}
+.chat-header-info p{font-size:12px;opacity:.85}
+.chat-close{margin-left:auto;cursor:pointer;background:rgba(255,255,255,0.2);border:none;color:white;border-radius:50%;width:30px;height:30px;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.chat-close:hover{background:rgba(255,255,255,0.35)}
+.chat-messages{flex:1;overflow-y:auto;padding:18px;background:#ECE5DD;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.msg{max-width:82%;padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.55;position:relative}
+.msg-bot{background:white;align-self:flex-start;border-radius:0 10px 10px 10px;box-shadow:0 1px 2px rgba(0,0,0,0.1)}
+.msg-user{background:#DCF8C6;align-self:flex-end;border-radius:10px 0 10px 10px;box-shadow:0 1px 2px rgba(0,0,0,0.1)}
+.msg-time{font-size:10px;color:rgba(0,0,0,0.4);margin-top:4px;text-align:right}
+.typing{display:flex;align-items:center;gap:5px;padding:10px 14px;background:white;border-radius:0 10px 10px 10px;align-self:flex-start;box-shadow:0 1px 2px rgba(0,0,0,0.1)}
+.typing span{width:7px;height:7px;background:#aaa;border-radius:50%;animation:bounce .9s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input-area{padding:12px 16px;background:white;border-top:1px solid #eee;display:flex;gap:10px;align-items:center}
+#chat-input{flex:1;border:1.5px solid #eee;border-radius:24px;padding:10px 16px;font-size:14px;font-family:inherit;outline:none;transition:border .2s}
+#chat-input:focus{border-color:#25D366}
+#chat-send{background:#25D366;color:white;border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+#chat-send:hover{background:#128C7E}
+.quick-replies{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:white}
+.qr-btn{background:#E8F5E9;border:1px solid #A5D6A7;color:#2E7D32;font-size:12px;font-weight:600;border-radius:18px;padding:6px 12px;cursor:pointer;transition:all .2s;font-family:inherit}
+.qr-btn:hover{background:#C8E6C9}
+
+/* Animaciones entrada */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    </div>
+    <span class="logo-text">Plan<span>Salud</span></span>
+  </a>
+  <a href="#contacto" class="cta-nav">Contratar ahora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content fade-up">
+    <div class="hero-badge">Clínica Ricardo Palma · Vigencia desde 16/07/2025</div>
+    <h1>Tu salud,<br><em>protegida</em> al<br>máximo nivel</h1>
+    <p>Accede a más de 250 consultorios y 400 médicos especialistas con cobertura de hasta S/ 1'000,000 anuales.</p>
+    <div class="hero-btns">
+      <a href="#beneficios" class="btn-primary">Ver beneficios</a>
+      <a href="#precios" class="btn-outline">Ver precios</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">400+</span><span class="stat-lbl">Médicos</span></div>
+      <div class="stat"><span class="stat-num">250</span><span class="stat-lbl">Consultorios</span></div>
+      <div class="stat"><span class="stat-num">200+</span><span class="stat-lbl">Camas</span></div>
+      <div class="stat"><span class="stat-num">S/1M</span><span class="stat-lbl">Cobertura anual</span></div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up">
+    <div class="hero-card">
+      <div class="hcard-header">
+        <div class="hcard-icon">🛡️</div>
+        <div>
+          <div class="hcard-title">PlanSalud CRP</div>
+          <div class="hcard-sub">Beneficio Anual por Persona</div>
+        </div>
+      </div>
+      <div class="coverage-row">
+        <span class="cov-label">Hasta 69 años</span>
+        <span class="cov-val">S/ 1'000,000</span>
+        <span class="cov-badge">90%</span>
+      </div>
+      <div class="coverage-row">
+        <span class="cov-label">70 años a más</span>
+        <span class="cov-val">S/ 500,000</span>
+        <span class="cov-badge">80%</span>
+      </div>
+      <div class="coverage-row">
+        <span class="cov-label">Emergencia tipo I y II</span>
+        <span class="cov-val">100%</span>
+        <span class="cov-badge" style="background:#E8365D;color:white">Sin deducible</span>
+      </div>
+      <div class="coverage-row">
+        <span class="cov-label">Consulta externa</span>
+        <span class="cov-val">S/ 70</span>
+        <span class="cov-badge">Inc. IGV</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios" style="background:var(--light);border-radius:32px;margin:0 2%">
+  <div class="centered fade-up">
+    <div class="section-tag">Coberturas completas</div>
+    <h2>Todo lo que <span>necesitas</span> cubierto</h2>
+    <p class="section-sub">Un plan integral diseñado para cada etapa de tu vida y la de tu familia.</p>
+  </div>
+  <div class="benefits-grid">
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">🩺</div>
+      <h3>Consulta Externa</h3>
+      <p>Atención médica de calidad con personal altamente capacitado y acceso a diagnóstico avanzado.</p>
+      <ul>
+        <li>Copago de solo S/ 70 (inc. IGV)</li>
+        <li>Resonador magnético y tomógrafo multicorte</li>
+        <li>Mamografía espiral y rayos X digital</li>
+        <li>Endoscopías, laboratorio, medicina nuclear</li>
+        <li>Carencia: 60 días desde inicio de vigencia</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">🚨</div>
+      <h3>Emergencias</h3>
+      <div class="highlight-badge">100% cubierto</div>
+      <p>Atención inmediata y especializada sin deducible ni coaseguro en emergencias tipo I y II.</p>
+      <ul>
+        <li>Emergencia adultos, pediátrica y gineco-obstétrica</li>
+        <li>Unidad de Trauma Shock y Dolor Torácico</li>
+        <li>Emergencias accidentales cubiertas al 100% (48 hrs)</li>
+        <li>Accidentes de tránsito: complementa el SOAT</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">🏥</div>
+      <h3>Hospitalización</h3>
+      <p>Instalaciones modernas de primer nivel con más de 200 camas disponibles.</p>
+      <ul>
+        <li>6 salas de operaciones, 2 de recuperación</li>
+        <li>UCI para adultos y neonatales</li>
+        <li>Deducible fijo: S/ 650 inc. IGV</li>
+        <li>Coaseguro: 10% o 20% según edad</li>
+        <li>Cirugías programadas: espera 11 meses 21 días</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">👶</div>
+      <h3>Maternidad</h3>
+      <p>Cobertura para parto normal, múltiple y cesárea, incluyendo complicaciones.</p>
+      <ul>
+        <li>Costo: S/ 650 + copago del 10%</li>
+        <li>Consultas pre y postnatal: S/ 70</li>
+        <li>Suplementos vitamínicos durante gestación</li>
+        <li>Atención al recién nacido bajo cobertura de la madre</li>
+        <li>Sesiones de psicoprofilaxis y lactancia</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">💊</div>
+      <h3>Farmacia</h3>
+      <p>Cobertura en medicamentos según tu rango de edad.</p>
+      <ul>
+        <li>80% de cobertura (mayores de 70 años)</li>
+        <li>90% de cobertura (hasta 69 años)</li>
+        <li>Medicamentos oncológicos específicos incluidos</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">🔬</div>
+      <h3>Chequeo Médico Anual</h3>
+      <p>Programa preventivo integral sin deducible para toda la familia.</p>
+      <ul>
+        <li>Evaluación médica completa por grupos de edad</li>
+        <li>Análisis: hemoglobina, colesterol, glicemia y más</li>
+        <li>Evaluación ginecológica y oftalmológica</li>
+        <li>Odontograma incluido</li>
+        <li>Disponible a partir de los 90 días de carencia</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">🎗️</div>
+      <h3>Oncología</h3>
+      <p>Cobertura oncológica en consulta externa, hospitalización y emergencia.</p>
+      <ul>
+        <li>Medicamentos específicos oncológicos incluidos</li>
+        <li>Periodo de espera: 11 meses y 21 días</li>
+      </ul>
+    </div>
+
+    <div class="benefit-card fade-up">
+      <div class="benefit-icon">⭐</div>
+      <h3>Beneficios Especiales</h3>
+      <p>Cobertura ampliada en enfermedades y tratamientos específicos.</p>
+      <ul>
+        <li>Enfermedades congénitas: hasta S/ 40,000 anuales</li>
+        <li>Prótesis e implantes: hasta S/ 8,000 anuales</li>
+        <li>Diálisis: espera 6 meses</li>
+        <li>Deportes extremos y VIH/SIDA cubiertos</li>
+        <li>Reconstrucción mamaria (50%)</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EMERGENCIA HIGHLIGHT -->
+<section style="padding:48px 5%">
+  <div class="emergency-section fade-up">
+    <div class="emrg-icon">🚑</div>
+    <div class="emrg-content">
+      <h2>Emergencias cubiertas al 100%</h2>
+      <p style="color:var(--slate);font-size:16px;line-height:1.6">En los momentos más críticos, PlanSalud te respalda sin deducible ni coaseguro para emergencias tipo I y II, siempre que la atención sea en el servicio de emergencia de la Clínica Ricardo Palma.</p>
+      <div class="emrg-tags">
+        <div class="emrg-tag red">Sin deducible</div>
+        <div class="emrg-tag red">Sin coaseguro</div>
+        <div class="emrg-tag">Accidentes (48 hrs)</div>
+        <div class="emrg-tag">Trauma Shock</div>
+        <div class="emrg-tag">Gineco-obstétrica</div>
+        <div class="emrg-tag">Pediátrica</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios" style="padding:0 0 80px">
+  <div class="pricing-section fade-up">
+    <div style="margin-bottom:16px"><div class="section-tag" style="color:var(--teal)">Tarifas mensuales</div></div>
+    <h2>Inversión en tu <span>bienestar</span></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7)">Cuota según rango de edad. Inscripción única de S/ 50. Incluyen IGV.</p>
+    <div class="pricing-grid">
+      <div class="price-card"><div class="price-age">Menores 18</div><div class="price-amount"><sup>S/</sup>144</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">18 – 35</div><div class="price-amount"><sup>S/</sup>180</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">36 – 40</div><div class="price-amount"><sup>S/</sup>220</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">41 – 45</div><div class="price-amount"><sup>S/</sup>267</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">46 – 50</div><div class="price-amount"><sup>S/</sup>308</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">51 – 55</div><div class="price-amount"><sup>S/</sup>364</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">56 – 60</div><div class="price-amount"><sup>S/</sup>470</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">61 – 65</div><div class="price-amount"><sup>S/</sup>593</div><div class="price-month">/mes</div></div>
+      <div class="price-card"><div class="price-age">66 – 69</div><div class="price-amount"><sup>S/</sup>743</div><div class="price-month">/mes</div></div>
+      <div class="price-card" style="border:1.5px solid var(--teal)"><div class="price-age">70 a más</div><div class="price-amount"><sup>S/</sup>917</div><div class="price-month">/mes</div></div>
+    </div>
+    <p class="price-note">🎁 <strong>Beneficio especial:</strong> Paga el plan anual completo por adelantado y se exonera la cuota 12.</p>
+  </div>
+</section>
+
+<!-- PAGO -->
+<section style="padding:0 0 60px">
+  <div class="pago-section fade-up">
+    <div class="section-tag">Comodidad total</div>
+    <h2>Medios de <span>pago</span> flexibles</h2>
+    <div class="pago-grid">
+      <div class="pago-card">
+        <div class="pago-icon">💳</div>
+        <h4>Débito Automático</h4>
+        <p>Afilíate por grabación de voz o llamando al 224-2224. Solicita el formulario a <strong>plansalud@crp.com.pe</strong></p>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icon">🏦</div>
+        <h4>Bancos Afiliados</h4>
+        <p>Paga por internet o ventanilla en BBVA, BCP, Interbank y Scotiabank.</p>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icon">💸</div>
+        <h4>Tarjetas válidas</h4>
+        <p>Visa, MasterCard, Diners, Amex y débito de BCP, Interbank, BBVA, Scotiabank y Banco de la Nación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--light);border-radius:32px;margin:0 2%;padding:64px 5%">
+  <div class="centered fade-up">
+    <div class="section-tag">Preguntas frecuentes</div>
+    <h2>Resolvemos tus <span>dudas</span></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q"><h4>¿En qué fecha debo pagar mi cuota mensual?</h4><div class="faq-arrow">+</div></div>
+      <div class="faq-a">La fecha de vencimiento estará fijada los días 1 o 16 de cada mes. Como es un programa prepagado, el pago debe realizarse antes o hasta la fecha de vencimiento.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>¿Qué cirugías tienen espera de 11 meses y 21 días?</h4><div class="faq-arrow">+</div></div>
+      <div class="faq-a">Todas las cirugías programadas sujetas a tiempo de espera, contadas desde el inicio de vigencia, incluyendo: cirugías ginecológicas, de mama, amígdalas, hernias, traumatológicas, artroscopias, vesícula, urológicas, tiroides, oftalmológicas, vasculares, cardiovasculares, oncológicas, neurológicas y de columna vertebral.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>¿Cuándo se suspende mi seguro si dejo de pagar?</h4><div class="faq-arrow">+</div></div>
+      <div class="faq-a">A partir del séptimo día calendario del vencimiento del aporte, se suspenderá automáticamente la prestación de los servicios.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>¿Cómo anulo mi PlanSalud?</h4><div class="faq-arrow">+</div></div>
+      <div class="faq-a">Debes encontrarte al día en los pagos y solicitar la desafiliación 15 días antes del siguiente vencimiento. El formulario debe ser presentado por el contratante-cliente.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>¿Puedo excluir a un dependiente de mi contrato?</h4><div class="faq-arrow">+</div></div>
+      <div class="faq-a">Sí, el contratante debe llenar un formulario de exclusión adjuntando copia del documento de identidad, estar al día en los pagos, y solicitarlo con anticipación.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contacto" style="padding:60px 0">
+  <div class="cta-section fade-up">
+    <h2>¿Listo para proteger a tu familia?</h2>
+    <p>Habla con nuestro asesor de PlanSalud ahora mismo y obtén tu cotización personalizada.</p>
+    <a href="#" class="btn-white" onclick="openChat();return false">💬 Consultar por WhatsApp</a>
+    <div style="margin-top:24px;color:rgba(255,255,255,0.7);font-size:14px">
+      También puedes llamarnos al <strong style="color:white">224-2224 / 224-2226</strong> o escribir a <strong style="color:white">plansalud@crp.com.pe</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>PlanSalud – Clínica Ricardo Palma</strong> · Av. Javier Prado Este 1066, San Isidro, Lima, Perú<br>
+  <span style="margin-top:6px;display:block">Central: 224-2224 / 224-2226 · plansalud@crp.com.pe</span>
+  <span style="margin-top:8px;display:block;font-size:11px">Tarifas vigentes desde el 16/07/2025. Sujetas a condiciones del contrato.</span>
+</footer>
+
+<!-- WHATSAPP BTN -->
+<button id="wa-btn" onclick="openChat()" title="Consultar por WhatsApp">
+  <div class="wa-tooltip">¡Consulta ahora!</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</button>
+
+<!-- CHAT MODAL -->
+<div id="chat-overlay" onclick="closeOnOverlay(event)">
+  <div id="chat-box">
+    <div class="chat-header">
+      <div class="chat-avatar">🏥</div>
+      <div class="chat-header-info">
+        <h4>PlanSalud CRP · Asesor Bot</h4>
+        <p>● En línea – Clínica Ricardo Palma</p>
+      </div>
+      <button class="chat-close" onclick="closeChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="quick-replies" id="quick-replies">
+      <button class="qr-btn" onclick="sendQuick('¿Cuál es el precio mensual?')">💰 Precios</button>
+      <button class="qr-btn" onclick="sendQuick('¿Qué cubre la emergencia?')">🚨 Emergencias</button>
+      <button class="qr-btn" onclick="sendQuick('¿Tiene cobertura de maternidad?')">👶 Maternidad</button>
+      <button class="qr-btn" onclick="sendQuick('¿Cuáles son los beneficios principales?')">⭐ Beneficios</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Escribe tu consulta..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button id="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let chatHistory = [];
+let botStarted = false;
+
+function openChat() {
+  document.getElementById('chat-overlay').classList.add('open');
+  if (!botStarted) {
+    botStarted = true;
+    setTimeout(() => addBotMsg('¡Hola! 👋 Soy el asistente virtual de PlanSalud Clínica Ricardo Palma. Estoy aquí para resolver todas tus dudas sobre nuestro plan de salud. ¿En qué puedo ayudarte?'), 400);
+  }
+}
+
+function closeChat() {
+  document.getElementById('chat-overlay').classList.remove('open');
+}
+
+function closeOnOverlay(e) {
+  if (e.target === document.getElementById('chat-overlay')) closeChat();
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('chat-messages');
+  const now = new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = 'msg msg-bot';
+  div.innerHTML = `<div>${text}</div><div class="msg-time">${now}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chat-messages');
+  const now = new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = 'msg msg-user';
+  div.innerHTML = `<div>${text}</div><div class="msg-time">${now}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.id = 'typing-indicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+async function callBot(userText) {
+  chatHistory.push({role:'user', content: userText});
+  const typing = showTyping();
+  try {
+    const res = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ messages: chatHistory })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.reply || 'Lo siento, hubo un problema. Por favor llámenos al 224-2224.';
+    chatHistory.push({role:'assistant', content: reply});
+    addBotMsg(reply);
+  } catch(e) {
+    removeTyping();
+    addBotMsg('Ocurrió un error al conectarme. Por favor llámanos al 224-2224 o escríbenos a plansalud@crp.com.pe 😊');
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addUserMsg(text);
+  document.getElementById('quick-replies').style.display = 'none';
+  callBot(text);
+}
+
+function sendQuick(text) {
+  addUserMsg(text);
+  document.getElementById('quick-replies').style.display = 'none';
+  callBot(text);
+}
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
